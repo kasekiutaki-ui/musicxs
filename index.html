@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090910">
+  <meta name="description" content="MUSICXS — tu música, a tu manera.">
+  <title>MUSICXS</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">♪</span><span>MUSIC<span class="brand-x">XS</span></span></div>
+      <button class="icon-button" id="importTop" aria-label="Importar canciones" title="Importar canciones">＋</button>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">TU MÚSICA. TU ESPACIO.</p>
+      <h1>Escucha lo<br><span>que te mueve.</span></h1>
+      <p class="subcopy">Tu biblioteca personal, siempre contigo.</p>
+    </section>
+
+    <section class="now-playing-card" aria-label="Reproductor">
+      <div class="cover-wrap">
+        <div class="cover-art" id="coverArt">
+          <div class="cover-glow"></div><div class="cover-note">♪</div>
+          <div class="cover-label">MUSICXS<br><small>YOUR SOUND</small></div>
+        </div>
+      </div>
+      <div class="track-info">
+        <div class="track-text"><p class="eyebrow">REPRODUCIENDO AHORA</p><h2 id="trackTitle">Elige una canción</h2><p id="trackArtist">Tu biblioteca te espera</p></div>
+        <button class="like-button" id="favoriteBtn" aria-label="Añadir a favoritos">♡</button>
+      </div>
+      <div class="progress-area">
+        <input id="seek" type="range" min="0" max="1000" value="0" aria-label="Progreso de la canción">
+        <div class="time-row"><span id="currentTime">0:00</span><span id="duration">0:00</span></div>
+      </div>
+      <div class="controls">
+        <button class="control-side" id="shuffleBtn" aria-label="Aleatorio" title="Aleatorio">⤨</button>
+        <button class="control-main" id="prevBtn" aria-label="Anterior">◀</button>
+        <button class="play-button" id="playBtn" aria-label="Reproducir">▶</button>
+        <button class="control-main" id="nextBtn" aria-label="Siguiente">▶</button>
+        <button class="control-side" id="repeatBtn" aria-label="Repetir" title="Repetir">↻</button>
+      </div>
+      <div class="volume-row"><span>VOLUMEN</span><input id="volume" type="range" min="0" max="1" step="0.01" value="0.85" aria-label="Volumen"></div>
+    </section>
+
+    <section class="library-section">
+      <div class="section-heading"><div><p class="eyebrow">COLECCIÓN PERSONAL</p><h2>Tu biblioteca</h2></div><span class="song-count" id="songCount">0 canciones</span></div>
+      <div class="library-actions">
+        <button class="primary-button" id="importButton"><span>＋</span> Añadir música</button>
+        <button class="filter-button active" id="allFilter">Todas</button>
+        <button class="filter-button" id="favFilter">♡</button>
+      </div>
+      <input id="filePicker" type="file" accept="audio/*,.mp3,.m4a,.aac,.wav,.flac,.ogg" multiple hidden>
+      <div id="emptyState" class="empty-state">
+        <div class="empty-icon">♫</div><h3>Aún no hay canciones</h3>
+        <p>Importa archivos de audio desde la app Archivos de tu iPhone para empezar.</p>
+        <button class="text-button" id="emptyImport">Seleccionar archivos</button>
+      </div>
+      <ul id="trackList" class="track-list"></ul>
+    </section>
+    <footer>HECHO PARA ESCUCHAR A TU MANERA <span>✦</span></footer>
+  </main>
+  <audio id="audio" preload="metadata"></audio>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
